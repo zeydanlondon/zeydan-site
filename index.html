@@ -13,7 +13,8 @@
 <style>
 :root{--ink:#1A1A1A;--paper:#F5F2ED;--muted:#6B6762;--line:#DDD7CE;--tile:#E9E3DA}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 body{background:var(--paper);color:var(--ink);font:300 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -63,13 +64,21 @@ section{padding:clamp(56px,7vw,96px) 0}
 .crumbs{font-size:13px;color:var(--muted);padding:22px 0}
 .crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
 .pdp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:start;padding-bottom:72px}
-.main{aspect-ratio:4/5;background:var(--tile);overflow:hidden;position:relative}
-.main img{width:100%;height:100%;object-fit:cover}
-.note{position:absolute;left:14px;bottom:14px;background:rgba(245,242,237,.92);font-size:12px;padding:6px 10px}
+.media{position:relative}
+.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--tile)}
+.gallery::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/5;overflow:hidden}
+.slide img{width:100%;height:100%;object-fit:cover}
+.note{position:absolute;left:14px;top:14px;background:rgba(245,242,237,.94);font-size:12px;padding:6px 10px;max-width:calc(100% - 28px)}
+.pips{display:none;justify-content:center;gap:7px;padding:12px 0 0}
+.pips i{width:6px;height:6px;border-radius:50%;background:#C9C2B7;transition:background .2s,transform .2s}
+.pips i.on{background:var(--ink);transform:scale(1.2)}
 .thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:10px}
 .thumbs button{aspect-ratio:4/5;overflow:hidden;background:var(--tile);outline:1px solid transparent;outline-offset:2px}
 .thumbs button[aria-current=true]{outline-color:var(--ink)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
+.small.left{text-align:left;margin:0}
+.buybar{display:none}
 .info{position:sticky;top:90px}
 .info h1{font-size:clamp(44px,5vw,64px);line-height:1}
 .info .line{font-size:17px;margin-top:6px}
@@ -119,14 +128,49 @@ footer p{max-width:520px;margin:14px auto 0;font-size:12px}
   .more .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
+  body{font-size:15px}
+  .bar{height:56px}
   .bar nav{gap:14px;font-size:13px}
-  .logo{width:100px}
-  .opener{width:100%;margin:0;aspect-ratio:4/5}
-  .opener img{object-position:42% 40%}
-  .opener::after{background:linear-gradient(0deg,rgba(18,19,16,.82) 0%,rgba(18,19,16,.45) 38%,rgba(18,19,16,0) 65%)}
-  .opener .copy{justify-content:flex-end;padding:0 22px 30px}
-  .card h3{font-size:20px}
-  .thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .bar nav a{padding:12px 0}
+  .logo{width:96px}
+  section{padding:48px 0}
+  .head{margin-bottom:20px}
+  .card h3{font-size:20px;margin-top:10px}
+  .card p{font-size:13px}
+  .price{font-size:12px}
+  /* Product page: full-bleed swipe gallery */
+  .crumbs{padding:14px 0}
+  .crumbs span{display:none}
+  .crumbs a{display:inline-block;padding:6px 0}
+  .media{margin:0 -24px}
+  .thumbs{display:none}
+  .pips{display:flex}
+  .note{top:auto;bottom:34px}
+  .pdp{gap:22px;padding-bottom:40px}
+  .info h1{font-size:44px}
+  .opt{margin-top:24px}
+  .sw{width:44px;height:44px}
+  .swatches{gap:12px}
+  .size{height:50px;font-size:15px}
+  .cta{padding:17px}
+  details{padding:0}
+  summary{padding:18px 0}
+  details ul,details p{margin-bottom:16px}
+  /* Swipe rail for other products */
+  .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -24px;padding:0 24px;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail .card{flex:0 0 62%;scroll-snap-align:start}
+  /* Sticky bar */
+  .buybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(245,242,237,.97);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s ease}
+  .buybar.show{transform:none}
+  .buybar div{font-size:13px;line-height:1.3;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .buybar strong{font-weight:500}
+  .buybar span{color:var(--muted)}
+  .buybar .cta{width:auto;margin:0;padding:13px 22px;flex:none}
+  body.has-buybar footer{padding-bottom:110px}
+  /* Sign-up */
+  .signup .intro{margin-bottom:24px}
+  footer nav a{display:inline-block;padding:10px 8px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -147,8 +191,8 @@ footer p{max-width:520px;margin:14px auto 0;font-size:12px}
     <h2>The first release</h2>
     <p class="intro">A preview of the collection, and a note when preorders open.</p>
     <form id="waitlist">
-      <input type="text" name="first_name" placeholder="First name" required autocomplete="given-name">
-      <input type="email" name="email" placeholder="Email address" required autocomplete="email">
+      <input type="text" name="first_name" placeholder="First name" required autocomplete="given-name" autocapitalize="words" enterkeyhint="next">
+      <input type="email" name="email" placeholder="Email address" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="send">
       <label class="consent"><input type="checkbox" name="consent" value="yes" required>I'd like to receive emails from Zeydan about the collection and preorders.</label>
       <button class="cta" type="submit">Join the list</button>
     </form>
@@ -210,6 +254,7 @@ const card = p => `<a class="card" href="#${p.slug}">
 
 function home() {
   document.title = 'ZEYDAN London';
+  document.body.classList.remove('has-buybar');
   app.innerHTML = `
   <div class="opener">
     <img src="images/damascus-detail.jpg" alt="Damascus quarter-zip in forest green, worn, with gold embroidery along the zip">
@@ -228,17 +273,19 @@ function home() {
 
 function product(p) {
   document.title = p.name + ' | ZEYDAN London';
-  let colour = p.colours[0], size = null, shown = null;
-  const photos = () => {
-    const own = p.colours.filter(c => c.img).map(c => ({src:c.img, alt:p.name + ' in ' + c.name}));
-    return own.concat(p.extra.map(src => ({src, alt:p.name + ' detail'})));
-  };
+  let size = null;
+  const photos = p.colours.filter(c => c.img).map(c => ({src:c.img, alt:p.name + ' in ' + c.name, c:c.id}))
+    .concat(p.extra.map(src => ({src, alt:p.name + ' detail', c:null})));
   app.innerHTML = `<div class="wrap">
-    <p class="crumbs"><a href="#shop">Shop</a> / ${esc(p.name)}</p>
+    <p class="crumbs"><a href="#shop">&larr; Shop</a> <span>/ ${esc(p.name)}</span></p>
     <div class="pdp">
-      <div>
-        <div class="main"><img id="mainImg" alt=""><span class="note" id="note" hidden></span></div>
-        <div class="thumbs" id="thumbs"></div>
+      <div class="media">
+        <div class="gallery" id="gal" tabindex="0" aria-label="${esc(p.name)} photos">
+          ${photos.map((ph, i) => `<figure class="slide"><img src="${ph.src}" alt="${esc(ph.alt)}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></figure>`).join('')}
+        </div>
+        <span class="note" id="note" hidden></span>
+        <div class="pips" id="pips" aria-hidden="true">${photos.map(() => '<i></i>').join('')}</div>
+        <div class="thumbs" id="thumbs">${photos.map((ph, i) => `<button aria-label="View ${esc(ph.alt)}" data-i="${i}"><img src="${ph.src}" alt=""></button>`).join('')}</div>
       </div>
       <div class="info">
         <h1>${esc(p.name)}</h1>
@@ -247,9 +294,9 @@ function product(p) {
         <div class="opt"><p class="label">Colour: <span id="cName"></span></p><div class="swatches" id="sw"></div></div>
         <div class="opt"><p class="label">Size${p.sizes ? ': <span id="sName">Select a size</span>' : ''}</p>
           ${p.sizes ? `<div class="sizes" id="sz">${p.sizes.map(s => `<button class="size" aria-pressed="false" data-s="${s}">${s}</button>`).join('')}</div>`
-                    : '<p class="small" style="text-align:left;margin:0">Sizes confirmed when preorders open.</p>'}
+                    : '<p class="small left">Sizes confirmed when preorders open.</p>'}
         </div>
-        <a class="cta" href="#join">Notify me when preorders open</a>
+        <a class="cta" id="mainCta" href="#join">Notify me when preorders open</a>
         <p class="small">Preorders open spring 2027. Join the list to hear first.</p>
         <div class="acc">
           <details open><summary>Details</summary><ul>${p.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul></details>
@@ -261,31 +308,44 @@ function product(p) {
   </div>
   <section class="more"><div class="wrap">
     <div class="head"><h2>Also in the collection</h2></div>
-    <div class="grid">${PRODUCTS.filter(x => x !== p).map(card).join('')}</div>
-  </div></section>`;
+    <div class="grid rail">${PRODUCTS.filter(x => x !== p).map(card).join('')}</div>
+  </div></section>
+  <div class="buybar" id="buybar">
+    <div><strong>${esc(p.name)}</strong><span id="bbSel"></span></div>
+    <a class="cta" href="#join">Notify me</a>
+  </div>`;
+  document.body.classList.add('has-buybar');
 
-  const mainImg = document.getElementById('mainImg'), note = document.getElementById('note');
-  const show = (src, alt) => { shown = src; mainImg.src = src; mainImg.alt = alt; drawThumbs(); };
-  function drawThumbs() {
-    document.getElementById('thumbs').innerHTML = photos().map(ph =>
-      `<button aria-label="View ${esc(ph.alt)}" aria-current="${ph.src === shown}" data-src="${ph.src}" data-alt="${esc(ph.alt)}"><img src="${ph.src}" alt=""></button>`).join('');
-  }
-  function pick(c) {
-    colour = c;
+  const gal = document.getElementById('gal'), note = document.getElementById('note');
+  const pips = [...document.querySelectorAll('#pips i')], thumbs = [...document.querySelectorAll('#thumbs button')];
+  const goTo = (i, smooth = true) => gal.scrollTo({left: gal.clientWidth * i, behavior: smooth ? 'smooth' : 'auto'});
+  const current = () => Math.round(gal.scrollLeft / Math.max(1, gal.clientWidth));
+  const mark = () => { const i = current(); pips.forEach((d, k) => d.classList.toggle('on', k === i)); thumbs.forEach((t, k) => t.setAttribute('aria-current', k === i)); };
+  gal.addEventListener('scroll', () => { mark(); }, {passive:true});
+  gal.addEventListener('keydown', e => { if (e.key === 'ArrowRight') goTo(Math.min(photos.length - 1, current() + 1)); if (e.key === 'ArrowLeft') goTo(Math.max(0, current() - 1)); });
+  document.getElementById('thumbs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { note.hidden = true; goTo(+b.dataset.i); } });
+
+  const selLine = () => { const c = p.colours.find(x => x.pressed) || p.colours[0]; document.getElementById('bbSel').textContent = ' ' + c.name + (size ? ' / ' + size : ''); };
+  function pick(c, first) {
+    p.colours.forEach(x => x.pressed = x === c);
     document.getElementById('cName').textContent = c.name + (c.trim ? ' / ' + c.trim : '');
     document.querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === c.id));
-    const fallback = p.colours.find(x => x.img);
-    if (c.img) { note.hidden = true; show(c.img, p.name + ' in ' + c.name); }
-    else { note.hidden = false; note.textContent = 'Shown in ' + fallback.name + '. ' + c.name + ' photography coming soon.'; show(fallback.img, p.name + ' in ' + fallback.name); }
+    const i = photos.findIndex(ph => ph.c === c.id);
+    if (i >= 0) { note.hidden = true; goTo(i, !first); }
+    else { const f = p.colours.find(x => x.img); note.hidden = false; note.textContent = 'Shown in ' + f.name + '. ' + c.name + ' photography coming soon.'; goTo(0, !first); }
+    selLine();
   }
   document.getElementById('sw').innerHTML = p.colours.map(c =>
     `<button class="sw" style="background:${c.hex}" data-c="${c.id}" aria-pressed="false" aria-label="${esc(c.name)}" title="${esc(c.name)}"></button>`).join('');
   document.getElementById('sw').addEventListener('click', e => { const b = e.target.closest('.sw'); if (b) pick(p.colours.find(c => c.id === b.dataset.c)); });
-  document.getElementById('thumbs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { note.hidden = true; show(b.dataset.src, b.dataset.alt); } });
   const sz = document.getElementById('sz');
   if (sz) sz.addEventListener('click', e => { const b = e.target.closest('.size'); if (!b) return; size = b.dataset.s;
-    sz.querySelectorAll('.size').forEach(x => x.setAttribute('aria-pressed', x === b)); document.getElementById('sName').textContent = size; });
-  pick(colour);
+    sz.querySelectorAll('.size').forEach(x => x.setAttribute('aria-pressed', x === b)); document.getElementById('sName').textContent = size; selLine(); });
+
+  // Sticky bar shows on phones once the main button has scrolled out of view
+  const bar = document.getElementById('buybar');
+  new IntersectionObserver(([en]) => bar.classList.toggle('show', !en.isIntersecting && en.boundingClientRect.top < 0)).observe(document.getElementById('mainCta'));
+  pick(p.colours[0], true); mark();
 }
 
 function route() {

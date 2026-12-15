@@ -7,8 +7,16 @@
 <meta name="description" content="Damascus, the embroidered quarter-zip, and the first ZEYDAN collection. Spring 2027.">
 <meta property="og:title" content="ZEYDAN London">
 <meta property="og:description" content="The first ZEYDAN collection. Spring 2027.">
-<meta property="og:image" content="images/damascus-detail.jpg">
+<meta property="og:image" content="https://www.zeydan.co.uk/images/damascus-detail.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.zeydan.co.uk/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.zeydan.co.uk/">
+<meta name="theme-color" content="#F5F2ED">
+<link rel="preload" as="image" href="images/damascus-detail-1200.webp" imagesrcset="images/damascus-detail-600.webp 600w, images/damascus-detail-1200.webp 1200w" imagesizes="(max-width:600px) 100vw, 940px">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ZEYDAN","url":"https://www.zeydan.co.uk/","email":"zidan@zeydan.co.uk","sameAs":["https://www.instagram.com/zeydanlondon/","https://www.tiktok.com/@zeydanlondon"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1A1A1A;--paper:#F5F2ED;--muted:#6B6762;--line:#DDD7CE;--tile:#E9E3DA}
@@ -244,12 +252,16 @@ const PRODUCTS = [
 const PRICE = 'Price announced at launch';
 // ------------------------------------------
 
+const IMGW = {"images/cardenas-detail.jpg":[600,1200],"images/cardenas-forest.jpg":[600,1000],"images/damascus-black.jpg":[600,1000],"images/damascus-detail.jpg":[600,1200],"images/damascus-forest.jpg":[600,1000],"images/damascus-ivory.jpg":[600,1000],"images/damascus-navy.jpg":[600,1000],"images/thames-forest.jpg":[600,1200],"images/vist-charcoal-detail.jpg":[261,261],"images/vist-charcoal.jpg":[273,273],"images/vist-stone-card.jpg":[600,600],"images/vist-stone.jpg":[600,1000]};
+// Responsive image: WebP at two widths, JPG fallback.
+const srcset = src => { const w = IMGW[src]; if (!w) return ''; const b = src.slice(0, -4);
+  return w[0] === w[1] ? `srcset="${b}-600.webp ${w[0]}w"` : `srcset="${b}-600.webp ${w[0]}w, ${b}-1200.webp ${w[1]}w"`; };
 const app = document.getElementById('app');
 const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const cardImg = p => p.card || p.colours.find(c => c.img).img;
 const dots = p => '<div class="dots">' + p.colours.map(c => `<span class="dot" style="background:${c.hex}" title="${esc(c.name)}"></span>`).join('') + '</div>';
 const card = p => `<a class="card" href="#${p.slug}">
-  <div class="frame"><img src="${cardImg(p)}" alt="${esc(p.name)}, ${esc(p.line.toLowerCase())}" loading="lazy"></div>
+  <div class="frame"><img src="${cardImg(p)}" ${srcset(cardImg(p))} sizes="(max-width:600px) 62vw, (max-width:900px) 50vw, 300px" alt="${esc(p.name)}, ${esc(p.line.toLowerCase())}" loading="lazy"></div>
   <h3>${esc(p.name)}</h3><p>${esc(p.line)}</p>${dots(p)}<p class="price">${PRICE}</p></a>`;
 
 function home() {
@@ -257,7 +269,7 @@ function home() {
   document.body.classList.remove('has-buybar');
   app.innerHTML = `
   <div class="opener">
-    <img src="images/damascus-detail.jpg" alt="Damascus quarter-zip in forest green, worn, with gold embroidery along the zip">
+    <img src="images/damascus-detail.jpg" ${srcset('images/damascus-detail.jpg')} sizes="(max-width:600px) 100vw, 940px" fetchpriority="high" alt="Damascus quarter-zip in forest green, worn, with gold embroidery along the zip">
     <div class="copy">
       <p class="eyebrow">Spring 2027</p>
       <h1>Damascus</h1>
@@ -281,11 +293,11 @@ function product(p) {
     <div class="pdp">
       <div class="media">
         <div class="gallery" id="gal" tabindex="0" aria-label="${esc(p.name)} photos">
-          ${photos.map((ph, i) => `<figure class="slide"><img src="${ph.src}" alt="${esc(ph.alt)}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></figure>`).join('')}
+          ${photos.map((ph, i) => `<figure class="slide"><img src="${ph.src}" ${srcset(ph.src)} sizes="(max-width:900px) 100vw, 680px" alt="${esc(ph.alt)}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></figure>`).join('')}
         </div>
         <span class="note" id="note" hidden></span>
         <div class="pips" id="pips" aria-hidden="true">${photos.map(() => '<i></i>').join('')}</div>
-        <div class="thumbs" id="thumbs">${photos.map((ph, i) => `<button aria-label="View ${esc(ph.alt)}" data-i="${i}"><img src="${ph.src}" alt=""></button>`).join('')}</div>
+        <div class="thumbs" id="thumbs">${photos.map((ph, i) => `<button aria-label="View ${esc(ph.alt)}" data-i="${i}"><img src="${ph.src}" ${srcset(ph.src)} sizes="120px" alt="" loading="lazy"></button>`).join('')}</div>
       </div>
       <div class="info">
         <h1>${esc(p.name)}</h1>

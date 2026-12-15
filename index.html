@@ -16,7 +16,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" as="image" href="images/damascus-detail-1200.webp" imagesrcset="images/damascus-detail-600.webp 600w, images/damascus-detail-1200.webp 1200w" imagesizes="(max-width:600px) 100vw, 940px">
+<link rel="preload" as="image" href="images/damascus-detail-1200.webp" imagesrcset="images/damascus-detail-600.webp 600w, images/damascus-detail-1200.webp 1200w" imagesizes="(max-width:600px) 100vw, 1536px">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ZEYDAN","url":"https://www.zeydan.co.uk/","email":"zidan@zeydan.co.uk","sameAs":["https://www.instagram.com/zeydanlondon/","https://www.tiktok.com/@zeydanlondon"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,7 @@ img{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .serif,h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300}
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(24px,4vw,64px)}
 
 /* Header */
 header{position:sticky;top:0;z-index:10;background:rgba(245,242,237,.94);backdrop-filter:blur(8px);border-bottom:1px solid transparent}
@@ -45,12 +45,12 @@ header.scrolled{border-bottom-color:var(--line)}
 .logo{width:118px;height:auto}
 
 /* Opener */
-.opener{position:relative;aspect-ratio:3/2;width:calc(100% - 48px);max-width:940px;margin:24px auto 0;overflow:hidden;background:#1d211b;color:var(--paper)}
-.opener img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.opener::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,19,16,.78) 0%,rgba(18,19,16,.5) 38%,rgba(18,19,16,.08) 68%,rgba(18,19,16,0) 100%)}
-.opener .copy{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:1240px;margin:0 auto;padding:0 24px 0 max(24px,5vw)}
+.opener{position:relative;width:100%;height:min(calc(100vh - 62px),66.67vw,1024px);min-height:460px;overflow:hidden;background:#14150F;color:var(--paper)}
+.opener img{position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;width:auto;max-width:none;aspect-ratio:3/2;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+.opener::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,21,15,.85) 0%,rgba(20,21,15,.55) 30%,rgba(20,21,15,.1) 55%,rgba(20,21,15,0) 70%)}
+.opener .copy{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:1440px;margin:0 auto;padding:0 clamp(24px,4vw,64px)}
 .eyebrow{font-size:13px;color:#D7D0C2}
-.opener h1{font-size:clamp(52px,5.4vw,80px);line-height:.95;margin:8px 0 12px;color:var(--paper)}
+.opener h1{font-size:clamp(52px,6vw,104px);line-height:.95;margin:8px 0 12px;color:var(--paper)}
 .opener .line{font-size:18px;color:#E9E3DA}
 .textlink{display:inline-block;align-self:flex-start;margin-top:22px;font-size:15px;color:var(--paper);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 .textlink:hover{text-decoration-thickness:2px}
@@ -140,6 +140,11 @@ footer p{max-width:520px;margin:14px auto 0;font-size:12px}
 }
 @media(max-width:600px){
   body{font-size:15px}
+  .opener{height:auto;min-height:0;aspect-ratio:4/5}
+  .opener img{left:0;transform:none;width:100%;object-position:42% 40%;-webkit-mask-image:none;mask-image:none}
+  .opener::after{background:linear-gradient(0deg,rgba(20,21,15,.85) 0%,rgba(20,21,15,.45) 38%,rgba(20,21,15,0) 65%)}
+  .opener .copy{justify-content:flex-end;padding:0 22px 30px}
+  .opener h1{font-size:clamp(52px,16vw,72px)}
   .bar{height:56px}
   .bar nav{gap:14px;font-size:13px}
   .bar nav a{padding:12px 0}
@@ -272,7 +277,7 @@ function home() {
   document.body.classList.remove('has-buybar');
   app.innerHTML = `
   <div class="opener">
-    <img src="images/damascus-detail.jpg" ${srcset('images/damascus-detail.jpg')} sizes="(max-width:600px) 100vw, 940px" fetchpriority="high" alt="Damascus quarter-zip in forest green, worn, with gold embroidery along the zip">
+    <img src="images/damascus-detail.jpg" ${srcset('images/damascus-detail.jpg')} sizes="(max-width:600px) 100vw, 1536px" fetchpriority="high" alt="Damascus quarter-zip in forest green, worn, with gold embroidery along the zip">
     <div class="copy">
       <p class="eyebrow">Spring 2027</p>
       <h1>Damascus</h1>
@@ -296,7 +301,7 @@ function product(p) {
     <div class="pdp">
       <div class="media">
         <div class="gallery" id="gal" tabindex="0" aria-label="${esc(p.name)} photos">
-          ${photos.map((ph, i) => `<figure class="slide"><img src="${ph.src}" ${srcset(ph.src)} sizes="(max-width:900px) 100vw, 680px" alt="${esc(ph.alt)}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></figure>`).join('')}
+          ${photos.map((ph, i) => `<figure class="slide"><img src="${ph.src}" ${srcset(ph.src)} sizes="(max-width:900px) 100vw, 800px" alt="${esc(ph.alt)}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></figure>`).join('')}
         </div>
         <span class="note" id="note" hidden></span>
         <div class="pips" id="pips" aria-hidden="true">${photos.map(() => '<i></i>').join('')}</div>

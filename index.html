@@ -7,7 +7,7 @@
 <meta name="description" content="Damascus, the embroidered quarter-zip, and the first ZEYDAN collection. Spring 2027.">
 <meta property="og:title" content="ZEYDAN London">
 <meta property="og:description" content="The first ZEYDAN collection. Spring 2027.">
-<meta property="og:image" content="images/damascus-detail.jpg">
+<meta property="og:image" content="damascus-detail.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -179,22 +179,22 @@ const KNIT = [
 const KNIT_SIZES = ['S','M','L','XL'];
 const PRODUCTS = [
   {slug:'damascus', name:'Damascus', line:'The embroidered quarter-zip', sizes:KNIT_SIZES,
-   colours:KNIT.map(c => ({...c, img:'images/damascus-' + c.id + '.jpg'})),
-   extra:['images/damascus-detail.jpg'],
+   colours:KNIT.map(c => ({...c, img:'damascus-' + c.id + '.jpg'})),
+   extra:['damascus-detail.jpg'],
    details:['Embroidered band framing the quarter zip, ending in a point','Ribbed stand collar','Metal zip in a tone matched to the embroidery','Fine-gauge knit']},
   {slug:'cardenas', name:'Cardenas', line:'The open-collar knit', sizes:KNIT_SIZES,
-   colours:KNIT.map(c => ({...c, img: c.id==='forest' ? 'images/cardenas-forest.jpg' : null})),
-   extra:['images/cardenas-detail.jpg'],
+   colours:KNIT.map(c => ({...c, img: c.id==='forest' ? 'cardenas-forest.jpg' : null})),
+   extra:['cardenas-detail.jpg'],
    details:['Open collar with embroidery along the neckline','Long sleeves with ribbed cuffs and hem','Fine-gauge knit']},
   {slug:'thames', name:'Thames', line:'The two-button Henley', sizes:KNIT_SIZES,
-   colours:KNIT.map(c => ({...c, img: c.id==='forest' ? 'images/thames-forest.jpg' : null})),
+   colours:KNIT.map(c => ({...c, img: c.id==='forest' ? 'thames-forest.jpg' : null})),
    extra:[],
    details:['Two-button placket','Embroidered trim around the neckline and placket','Fine-gauge knit']},
-  {slug:'vist', name:'Vist', line:'The utility trouser', sizes:null, card:'images/vist-stone-card.jpg',
+  {slug:'vist', name:'Vist', line:'The utility trouser', sizes:null, card:'vist-stone-card.jpg',
    colours:[
-     {id:'stone', name:'Stone', hex:'#D7D0C2', img:'images/vist-stone.jpg'},
-     {id:'charcoal', name:'Classic Charcoal', hex:'#3A3A3A', img:'images/vist-charcoal.jpg'}],
-   extra:['images/vist-charcoal-detail.jpg'],
+     {id:'stone', name:'Stone', hex:'#D7D0C2', img:'vist-stone.jpg'},
+     {id:'charcoal', name:'Classic Charcoal', hex:'#3A3A3A', img:'vist-charcoal.jpg'}],
+   extra:['vist-charcoal-detail.jpg'],
    details:['Angular hip pocket','Cargo pocket with flap and central fold','Washed cotton twill']}
 ];
 const PRICE = 'Price announced at launch';
@@ -212,7 +212,7 @@ function home() {
   document.title = 'ZEYDAN London';
   app.innerHTML = `
   <div class="opener">
-    <img src="images/damascus-detail.jpg" alt="Damascus quarter-zip in forest green, worn, with gold embroidery along the zip">
+    <img src="damascus-detail.jpg" alt="Damascus quarter-zip in forest green, worn, with gold embroidery along the zip">
     <div class="copy">
       <p class="eyebrow">Spring 2027</p>
       <h1>Damascus</h1>

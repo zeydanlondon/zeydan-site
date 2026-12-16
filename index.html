@@ -248,7 +248,7 @@ const PRODUCTS = [
    details:['Open collar with embroidery along the neckline','Long sleeves with ribbed cuffs and hem','Fine-gauge knit']},
   {slug:'thames', name:'Thames', line:'The two-button Henley', sizes:KNIT_SIZES,
    colours:KNIT.map(c => ({...c, img: c.id==='forest' ? 'images/thames-forest.jpg' : null})),
-   extra:[],
+   extra:['images/thames-back.jpg'],
    details:['Two-button placket','Embroidered trim around the neckline and placket','Fine-gauge knit']},
   {slug:'vist', name:'Vist', line:'The utility trouser', sizes:null, card:'images/vist-stone-card.jpg',
    colours:[
@@ -260,7 +260,7 @@ const PRODUCTS = [
 const PRICE = 'Price announced at launch';
 // ------------------------------------------
 
-const IMGW = {"images/cardenas-detail.jpg":[600,1200],"images/cardenas-forest.jpg":[600,1000],"images/damascus-black.jpg":[600,1000],"images/damascus-detail.jpg":[600,1200],"images/damascus-forest.jpg":[600,1000],"images/damascus-ivory.jpg":[600,1000],"images/damascus-navy.jpg":[600,1000],"images/thames-forest.jpg":[600,1200],"images/vist-charcoal-detail.jpg":[261,261],"images/vist-charcoal.jpg":[273,273],"images/vist-stone-card.jpg":[600,600],"images/vist-stone.jpg":[600,1000]};
+const IMGW = {"images/cardenas-detail.jpg":[600,1200],"images/cardenas-forest.jpg":[600,1000],"images/damascus-black.jpg":[600,1000],"images/damascus-detail.jpg":[600,1200],"images/damascus-forest.jpg":[600,1000],"images/damascus-ivory.jpg":[600,1000],"images/damascus-navy.jpg":[600,1000],"images/thames-forest.jpg":[600,1081],"images/thames-back.jpg":[600,1080],"images/vist-charcoal-detail.jpg":[261,261],"images/vist-charcoal.jpg":[273,273],"images/vist-stone-card.jpg":[600,600],"images/vist-stone.jpg":[600,1000]};
 // Responsive image: WebP at two widths, JPG fallback.
 const srcset = src => { const w = IMGW[src]; if (!w) return ''; const b = src.slice(0, -4);
   return w[0] === w[1] ? `srcset="${b}-600.webp ${w[0]}w"` : `srcset="${b}-600.webp ${w[0]}w, ${b}-1200.webp ${w[1]}w"`; };

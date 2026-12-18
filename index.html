@@ -254,7 +254,7 @@ const PRODUCTS = [
    details:['Two-button placket','Embroidered trim around the neckline and placket','Fine-gauge knit']},
   {slug:'vist', name:'Vist', line:'The utility trouser', ratio:'2/3', sizeCols:5,
    sizes:[28,29,30,31,32,33,34,35,36].map(n => 'W' + n),
-   inseams:Array.from({length:13}, (_, i) => 26 + i * 0.5),
+   inseam:32, inseams:Array.from({length:12}, (_, i) => 26 + i * 0.5),
    colours:[
      {id:'stone', name:'Stone', hex:'#D7D0C2', imgs:['front','back','side','pocket'].map(v => 'images/vist-stone' + (v==='front' ? '' : '-' + v) + '.jpg')},
      {id:'charcoal', name:'Classic Charcoal', hex:'#3A3A3A', imgs:['front','back','side','pocket'].map(v => 'images/vist-charcoal' + (v==='front' ? '' : '-' + v) + '.jpg')}],
@@ -316,13 +316,13 @@ function product(p) {
                     : '<p class="small left">Sizes confirmed when preorders open.</p>'}
         </div>
         ${p.inseams ? `<div class="opt"><p class="label"><label for="hem">Shortening (optional)</label></p>
-          <select class="hem" id="hem"><option value="">No shortening, standard length</option>${p.inseams.map(n => `<option value="${n}">Inseam ${n}"</option>`).join('')}</select>
+          <select class="hem" id="hem"><option value="">No shortening, standard ${p.inseam}" inseam</option>${p.inseams.map(n => `<option value="${n}">Inseam ${n}"</option>`).join('')}</select>
           <p class="hint">Shortened to your inseam before dispatch.</p></div>` : ''}
         <a class="cta" id="mainCta" href="#join">Notify me when preorders open</a>
         <p class="small">Preorders open spring 2027. Join the list to hear first.</p>
         <div class="acc">
           <details open><summary>Details</summary><ul>${p.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul></details>
-          <details><summary>Size and fit</summary><p>${p.sizes ? 'Available in ' + p.sizes.join(', ') + '.' + (p.inseams ? ' Optional shortening to an inseam of ' + p.inseams[0] + '" to ' + p.inseams[p.inseams.length - 1] + '" in half-inch steps.' : '') + ' A full size guide will be published before preorders open.' : 'Full sizing will be published before preorders open.'}</p></details>
+          <details><summary>Size and fit</summary><p>${p.sizes ? 'Available in ' + p.sizes.join(', ') + '.' + (p.inseams ? ' Standard inseam ' + p.inseam + '". Optional shortening to an inseam of ' + p.inseams[0] + '" to ' + p.inseams[p.inseams.length - 1] + '" in half-inch steps.' : '') + ' A full size guide will be published before preorders open.' : 'Full sizing will be published before preorders open.'}</p></details>
           <details><summary>Delivery and returns</summary><p>Delivery dates and the returns policy will be confirmed when preorders open.</p></details>
         </div>
       </div>

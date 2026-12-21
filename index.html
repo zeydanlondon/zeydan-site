@@ -100,9 +100,8 @@ section{padding:clamp(56px,7vw,96px) 0}
 .swatches{display:flex;gap:10px;flex-wrap:wrap}
 .sw{width:38px;height:38px;border-radius:50%;border:1px solid rgba(0,0,0,.18);position:relative}
 .sw[aria-pressed=true]::after{content:"";position:absolute;inset:-5px;border:1px solid var(--ink);border-radius:50%}
-.sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sizes{display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));gap:8px}
 .size{border:1px solid #BFB8AD;height:46px;font-size:14px}
-.sizes.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .hem{width:100%;height:46px;border:1px solid #BFB8AD;background:transparent;font:inherit;font-size:14px;padding:0 12px;color:inherit;border-radius:0;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#1A1A1A 50%),linear-gradient(135deg,#1A1A1A 50%,transparent 50%);background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px;background-size:5px 5px;background-repeat:no-repeat}
 .opt .hint{font-size:12px;color:#6E6A63;margin:8px 0 0}
 .size[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -239,7 +238,7 @@ const KNIT = [
   {id:'black',  name:'Classic Black', trim:'Pewter Silver', hex:'#1A1A1A'},
   {id:'ivory',  name:'Bianco Ivory', trim:'Champagne Gold', hex:'#ECE5D6'}
 ];
-const KNIT_SIZES = ['S','M','L','XL'];
+const KNIT_SIZES = ['XS','S','M','L','XL'];
 const PRODUCTS = [
   {slug:'damascus', name:'Damascus', line:'The embroidered quarter-zip', sizes:KNIT_SIZES,
    colours:KNIT.map(c => ({...c, imgs: c.id==='forest' ? ['images/damascus-forest.jpg','images/damascus-detail.jpg'] : ['images/damascus-' + c.id + '.jpg']})),
@@ -252,7 +251,7 @@ const PRODUCTS = [
      black:['images/thames-black.jpg','images/thames-black-back.jpg'], navy:['images/thames-navy.jpg','images/thames-navy-back.jpg'],
      ivory:['images/thames-ivory.jpg']}[c.id]})),
    details:['Two-button placket','Embroidered trim around the neckline and placket','Fine-gauge knit']},
-  {slug:'vist', name:'Vist', line:'The utility trouser', ratio:'2/3', sizeCols:5,
+  {slug:'vist', name:'Vist', line:'The utility trouser', ratio:'2/3', sizeCols:3,
    sizes:[28,29,30,31,32,33,34,35,36].map(n => 'W' + n),
    inseam:32, inseams:Array.from({length:12}, (_, i) => 26 + i * 0.5),
    colours:[
@@ -312,7 +311,7 @@ function product(p) {
         <p class="price">${PRICE}</p>
         <div class="opt"><p class="label">Colour: <span id="cName"></span></p><div class="swatches" id="sw"></div></div>
         <div class="opt"><p class="label">Size${p.sizes ? ': <span id="sName">Select a size</span>' : ''}</p>
-          ${p.sizes ? `<div class="sizes${p.sizeCols === 5 ? ' c5' : ''}" id="sz">${p.sizes.map(s => `<button class="size" aria-pressed="false" data-s="${s}">${s}</button>`).join('')}</div>`
+          ${p.sizes ? `<div class="sizes" style="--cols:${p.sizeCols || p.sizes.length}" id="sz">${p.sizes.map(s => `<button class="size" aria-pressed="false" data-s="${s}">${s}</button>`).join('')}</div>`
                     : '<p class="small left">Sizes confirmed when preorders open.</p>'}
         </div>
         ${p.inseams ? `<div class="opt"><p class="label"><label for="hem">Shortening (optional)</label></p>
